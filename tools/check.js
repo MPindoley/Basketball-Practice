@@ -85,8 +85,13 @@ for (const d of DATA.drills) {
     if (!P.LADDER.includes(d.from)) fail(`${d.id}: from must be one of ${P.LADDER.join(', ')}`);
     if (d.cat === 'PL' && !P.TYPES.includes(d.type)) fail(`${d.id}: type must be one of ${P.TYPES.join(', ')}`);
   }
+  if (d.to && P.LADDER.indexOf(d.to) < P.LADDER.indexOf(d.from)) fail(`${d.id}: to must be one of ${P.LADDER.join(', ')}, at or above from`);
   for (const v of d.values || []) if (!P.VALUES.includes(v)) fail(`${d.id}: "${v}" is not one of the six values`);
   if (d.candidate) for (const team of P.LADDER) if (DATA.runsHere(d, team, {})) fail(`${d.id}: a candidate is in Our Package without the coach switching it on`);
+}
+{ // to: an 8th-grade-only item runs at 8th, not at 7th or Freshman
+  const only8 = { from: '8', to: '8' };
+  if (!DATA.runsHere(only8, '8', {}) || DATA.runsHere(only8, '7', {}) || DATA.runsHere(only8, 'F', {})) fail('runsHere: from/to should limit an item to 8th grade');
 }
 for (const c of P.calls) if (!P.LADDER.includes(P.fromOf(c))) fail(`call ${c.code}: from must be one of ${P.LADDER.join(', ')}`);
 for (let i = 1; i <= 11; i++) {
