@@ -370,8 +370,8 @@
   }
   const inPlan = id => cur().items.some(it => it.d === id);
   // "Runs at" chips: filled from the lowest level that runs it up; our team gets a ring
-  const runsAt = (from, sm) => `<span class="runsat${sm ? ' sm' : ''}" role="img" aria-label="Runs at ${from ? esc(P.LEVEL_NAMES[from]) + (from === 'V' ? '' : ' and up') : ': not set'}"><b>Runs at</b>${LADDER.map((l, i) =>
-    `<i class="${from && i >= LADDER.indexOf(from) ? 'on' : ''}${l === state.team ? ' us' : ''}">${l}</i>`).join('')}</span>`;
+  const runsAt = (from, sm, to) => `<span class="runsat${sm ? ' sm' : ''}" role="img" aria-label="Runs at ${from ? esc(P.LEVEL_NAMES[from]) + (to === from ? ' only' : to ? ' to ' + esc(P.LEVEL_NAMES[to]) : from === 'V' ? '' : ' and up') : ': not set'}"><b>Runs at</b>${LADDER.map((l, i) =>
+    `<i class="${from && i >= LADDER.indexOf(from) && (!to || i <= LADDER.indexOf(to)) ? 'on' : ''}${l === state.team ? ' us' : ''}">${l}</i>`).join('')}</span>`;
   const confirmTag = (it, tap) => !isConf(it) || state.confirmed[keyOf(it)] ? '' : tap
     ? `<button class="confirm" data-act="confirm" data-k="${esc(keyOf(it))}" title="Tap twice once the staff confirms it">Staff to confirm</button>`
     : '<span class="confirm">Staff to confirm</span>';
@@ -382,7 +382,7 @@
       <button class="info" data-act="open" data-id="${esc(d.id)}">
         <b>${esc(d.name)}</b>
         <span class="row" style="gap:8px"><span class="cat-code">${esc(d.id)}</span>${levelBars(d.level)}<span class="tag num">${d.min} min</span>${inPlan(d.id) && !picking ? '<span class="tag" style="color:var(--accent)">In plan</span>' : ''}</span>
-        ${isProg(d) ? `<span class="row prog-line">${runsAt(P.fromOf(d), true)}${d.num ? `<span class="numtag">${esc(d.num)}</span>` : ''}${d.type ? `<span class="tag">${esc(typeName(d))}</span>` : ''}${confirmTag(d)}</span>` : ''}
+        ${isProg(d) ? `<span class="row prog-line">${runsAt(P.fromOf(d), true, d.to)}${d.num ? `<span class="numtag">${esc(d.num)}</span>` : ''}${d.type ? `<span class="tag">${esc(typeName(d))}</span>` : ''}${confirmTag(d)}</span>` : ''}
         ${opts.why && d.why ? `<span class="why"><b>Why it fits Lake:</b> ${esc(d.why)}</span>` : ''}${opts.why && d.best ? `<span class="why"><b>Best for:</b> ${esc(d.best)}</span>` : ''}
         ${d.college ? `<span><span class="college">${I.star}${esc(d.college)}</span></span>` : ''}
         ${opts.why ? '' : `<small class="muted">${esc(d.players || '')}</small>`}
@@ -446,7 +446,7 @@
     const fold = (key, title, sub, list, opts) => `<details class="fold" data-fold="${key}" ${foldsOpen.has(key) ? 'open' : ''}><summary><span>${esc(title)}</span><span class="count num">${list.length}</span></summary>
       <p class="muted fold-sub">${sub}</p>${list.length ? `<div class="drill-list">${list.map(d => drillCard(d, false, opts)).join('')}</div>` : ''}</details>`;
     const off = pkg.filter(d => d.cat === 'PL');
-    const turnedOff = all.filter(d => !d.candidate && d.from && rank(d.from) <= team && !ours(d));
+    const turnedOff = all.filter(d => !d.candidate && d.from && rank(d.from) <= team && !(d.to && rank(d.to) < team) && !ours(d));
     return `<div class="section-head" style="margin-top:0"><h2>Playbook</h2><button class="chip on" data-act="goteam" aria-label="Our team: ${esc(P.LEVEL_NAMES[state.team])}. Change it in the Program tab">Our team: ${esc(P.LEVEL_NAMES[state.team])}</button></div>
       <p class="muted" style="margin:0">Tap one to see it run, or + to add it to <b>${esc(cur().name)}</b>.</p>
       <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" data-act="newplay">${I.edit}Draw your own play</button>
@@ -642,7 +642,7 @@
   }
 
   // "We run this" + "Runs at" + confirm tag, for a program item (play, defense) or a call
-  const progRow = it => { const on = ours(it); return `<div class="prog" id="prog">${runsAt(P.fromOf(it))}
+  const progRow = it => { const on = ours(it); return `<div class="prog" id="prog">${runsAt(P.fromOf(it), false, it.to)}
     <button class="toggle${on ? ' on' : ''}" data-act="runs" data-k="${esc(keyOf(it))}" aria-pressed="${on}">${on ? I.check : I.plus}We run this</button>
     <span class="muted prog-note">${on ? 'In Our Package' : 'Not in Our Package'}</span>${confirmTag(it, true)}</div>`; };
   const itemByKey = k => k.startsWith('call:') ? P.calls.find(c => 'call:' + c.code === k) : drill(k);
@@ -682,6 +682,9 @@
           ${d.candidate ? block('Offense option', `<p><b>Why it fits Lake:</b> ${esc(d.why || '')}</p><p><b>Best for:</b> ${esc(d.best || '')}</p>`, 'option') : ''}
           ${block(`${I.people.replace('<svg', '<svg width="18" height="18"')}Setup`, (d.players ? `<p style="font-weight:600;margin-bottom:6px">${esc(d.players)}</p>` : '') + (d.setup ? `<p>${esc(d.setup)}</p>` : ''))}
           ${block('How it runs', d.runs ? `<p>${esc(d.runs)}</p>` : '')}
+          ${(d.more || []).map(m => block(esc(m.t), (m.note ? `<p class="muted" style="margin-bottom:8px">${esc(m.note)}</p>` : '') + (m.rows
+            ? `<table class="bp-table"><tbody>${m.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`
+            : `<ul class="points">${m.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`))).join('')}
           ${block('How we do it at Lake', d.lake ? `<p>${esc(d.lake)}</p>` : '', 'lake')}
           ${block('Coaching points', d.points && d.points.length ? `<ul class="points">${d.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '')}
           ${d.cat === 'PL' ? `<p class="remind"><b>Boards</b> ${esc(P.oreb.t)}</p>` : ''}

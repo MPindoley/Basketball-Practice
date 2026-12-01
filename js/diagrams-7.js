@@ -161,19 +161,30 @@ Object.assign(DIAGRAMS, {
 });
 // Press diagrams (category PR). Our team is x1-x5; the opponent is 1-5. Format: see diagrams-1.js.
 Object.assign(DIAGRAMS, {
+  // Our 1-2-1-1: jobs, not numbers. T top, W1/W2 wings (W1 = side of the first trap), I interceptor, S safety.
   'PR-01': {
     court: 'f',
-    p: { '4*': [7, -2.5], 1: [10, 12], 2: [-10, 12], 3: [0, 30], 5: [-6, 58], x1: [5, 2.5], x2: [-12, 19], x3: [12, 19], x4: [6, 36], x5: [-1, 63] },
-    n: [['no middle!', [-1, 7]]],
+    p: { '1*': [5, -2.5], 2: [12, 12], 3: [-12, 12], 4: [2, 30], 5: [-5, 58], xT: [4, 1], xW1: [10, 19], xW2: [-10, 19], xI: [0, 35], xS: [-1, 62] },
+    z: [[[15, 0], [25, 19], 'Trap 1'], [[-25, 0], [-15, 19], 'Trap 1'], [[15, 38], [25, 52], 'Trap 2'], [[-25, 38], [-15, 52], 'Trap 2']],
     s: [
-      ['Diamond: x1 on the inbounder, x2 and x3 the wings, x4 the interceptor, x5 the safety. x1 takes away the middle, so the pass goes to the corner.',
-        [['c', '1', [15, 9.5], [19, 8]], ['c', 'x3', [15, 16]], ['p', '4', '1']]],
-      ['Trap the catch: x3 seals the sideline, x1 sprints up the lane line and closes. Make a V: knees and chest, high hands, no reaching.',
-        [['c', 'x3', [20, 11.3]], ['c', 'x1', [7, 9], [15.8, 9.4]], ['c', '4', [5, 3]]]],
-      ['Everyone else plays the gaps: x2 fronts the middle, x4 cheats toward the ball, x5 stays deeper than their deepest man. Read the eyes.',
-        [['c', 'x2', [5, 15]], ['c', 'x4', [13, 26]], ['c', 'x5', [2, 61]], '|', ['c', '2', [-3, 19]], ['c', '3', [9, 30]]]],
-      ['1 has to lob it over the trap. x4 reads his eyes and jumps the pass for the steal. If the ball ever reaches the middle, sprint to the paint.',
-        [['c', 'x4', [10.8, 25.5]], ['p', '1', 'x4']]],
+      ['Set up after a make: T on the inbounder, W1 and W2 in the gaps, I in the middle, S as deep as their deepest man. T takes away the middle.',
+        [['c', '2', [19, 8]], ['c', '3', [-18.5, 9]], ['m', 'xW1', [11.5, 18]], ['m', 'xW2', [-11.5, 18]]]],
+      ['Trap 1: let it in to the corner and trap the catch. Trap: W1 + T. Middle: W2. Line: I. Deep: S. Move while the pass is in the air.',
+        [['p', '1', '2'], ['c', 'xW1', [20.6, 11.8]], ['c', 'xT', [7, 5], [15.7, 7.4]], ['c', 'xW2', [3, 18]], ['c', 'xI', [16, 29]], ['c', 'xS', [6, 58]],
+          ['c', '4', [8, 25]], ['c', '5', [8, 56]], '|', ['c', '1', [-1, 4]]]],
+      ['Pass up the line: Trap 2 at half court. I stops the ball on the line, W1 chases and traps from behind. Back: T. Middle: W2. Deep: S.',
+        [['c', '4', [21, 40]], '|', ['p', '2', '4'], ['c', 'xI', [21.3, 44.3]], ['c', 'xW1', [19, 26], [18, 39.5]], ['c', 'xT', [9, 27]],
+          ['c', 'xW2', [4, 43]], ['c', 'xS', [9, 60]], ['c', '1', [3, 10]], ['c', '2', [17, 16]], ['c', '3', [-6, 26]], ['c', '5', [10, 62]]]],
+      ['Reversal back to 1: no trap in the middle. Ball: W2, turn him left. Chase: T. Middle: W1, sprint out of the trap. Line: I. Deep: S.',
+        [['p', '2', '1'], ['c', 'xW2', [-0.6, 8.6]], ['c', 'xT', [3.6, 4.2]], ['c', 'xW1', [3, 17.5]], ['c', 'xI', [-16, 29]], ['c', 'xS', [-6, 58]],
+          ['c', '4', [-4, 27]], ['c', '2', [14, 12]]], 2],
+      ['Catch on the other side: Trap 1, flipped. Trap: W2 + T. Middle: W1. Line: I. Deep: S. Keep making them swing it: every swing burns clock.',
+        [['p', '1', '3'], ['c', 'xW2', [-20.6, 12.6]], ['c', 'xT', [-15.6, 7.8]], ['c', 'xW1', [-3, 18]], ['c', 'xI', [-16.5, 28]], '|', ['c', '1', [-3, 6]]]],
+      ['Skip pass over the top: same jobs, faster. W2 runs at the catch, T chases along the baseline, W1 to the Middle, I and S slide.',
+        [['p', '2', '3'], ['c', 'xW2', [-20.4, 12.8]], ['c', 'xT', [8, 3], [-15.6, 7.8]], ['c', 'xW1', [-3, 17.5]], ['c', 'xI', [-16, 29]], ['c', 'xS', [-6, 58]]], 2],
+      ['Broken: the ball gets to the middle. Sprint to the paint, not the ball. S stops the ball first. Then match up and get into 1.',
+        [['c', '5', [0, 54]], ['p', '4', '5'], '|', ['d', '5', [0, 62]], ['c', 'xS', [1, 67]], ['c', 'xW2', [-4, 79]], ['c', 'xT', [0, 83]],
+          ['c', 'xI', [7, 78]], ['c', 'xW1', [4, 87]], ['c', '3', [-15, 70]], ['c', '2', [16, 60]]], 3],
     ],
   },
   'PR-02': {

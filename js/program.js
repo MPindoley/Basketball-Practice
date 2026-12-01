@@ -25,7 +25,57 @@
   BOOK.cats = ['PL', 'OB', 'ZN', 'PR'];
 
   // Presses that are not in our package keep their ids (saved plans use them) but leave the Playbook.
-  ['PR-01', 'PR-02', 'PR-03'].forEach(id => patch(id, { cat: 'OL', lake: 'Not in the Lake package. Our full-court defenses are 13, 14, the 20 series and the 30 series.' }));
+  ['PR-02', 'PR-03'].forEach(id => patch(id, { cat: 'OL', lake: 'Not in the Lake package. Our full-court defenses are 13, 14, the 20 series and the 30 series.' }));
+
+  // Our 8th grade press. Not a Lake HS press, so it runs at 8th only (to: '8'). Jobs: T, W1, W2, I, S (see its diagram).
+  patch('PR-01', { cat: 'PR', from: '8', to: '8', name: '1-2-1-1 Diamond Press', min: 15, values: ['Communication', 'Effort', 'Intelligence'],
+    setup: 'After a made basket or made free throw, sprint to spots. T (top): your longest, most active runner, on the inbounder, hands high, no jumping. He takes away the middle so the pass goes to a corner. W1 and W2 (wings): your two quickest on-ball defenders, in the gaps at the free-throw line extended. I (interceptor): your best anticipator, in the middle halfway between the top of the key and half court. S (safety): a big who talks, as deep as their deepest man.',
+    runs: 'Let the inbound go to a corner and trap the catch (Trap 1). Pass up the sideline: I stops the ball and the trapping wing runs him down for Trap 2 at half court. Pass back to the inbounder: don\'t chase it. The Middle man turns him to the other sideline, everyone rotates, and we trap the next catch on that side. Every swing burns clock and tires their guards. Ball in the middle or over the top: the press is over. Sprint to the paint, S stops the ball, match up and get into 1.',
+    more: [
+      { t: 'Where we trap', items: [
+        'Trap 1, the corners: on the sideline between their baseline and the free-throw line extended. Let the inbound go there and trap the catch.',
+        'Trap 2, half court: on the sideline at the half-court line. The sideline and the half-court line are two extra defenders, and once he crosses he can\'t go back.',
+        'No-trap zone, the middle of the floor: contain the ball and turn him to a sideline. Trap in the middle and you get split for a layup.',
+        'How to trap: the wing takes the half-court side of the ball, outside foot on the sideline, so he can\'t go up the line. T closes from the inside. Knee to knee, hands high, no reaching.',
+      ] },
+      { t: 'Rotations: who has which job', note: 'W1 starts on the side of the first trap. Yell your job on every pass.', rows: [
+        ['Set up', 'T on the inbounder · W1 and W2 in the gaps · I in the middle · S deep'],
+        ['Trap 1 · corner', 'Trap: W1 + T · Middle: W2 · Line: I · Deep: S'],
+        ['Up the line · Trap 2', 'Trap: I + W1 (I stops him, W1 traps from behind) · Middle: W2 at half court · Back: T · Deep: S'],
+        ['Reversal to the inbounder', 'Ball: W2 (turn him, no trap) · Chase: T · Middle: W1 · Line: I · Deep: S'],
+        ['Catch on the other side', 'Trap: W2 + T · Middle: W1 · Line: I · Deep: S'],
+        ['Next reversal', 'Ball: W1 · Chase: T · Middle: W2 · Line: I · Deep: S'],
+        ['Skip pass', 'Same as a reversal, just faster: the Middle man runs at the catch, T chases along the baseline, the trapper sprints to the Middle'],
+        ['Broken', 'S stops the ball · everyone else sprints to the paint · match up and get into 1'],
+      ] },
+      { t: 'The rotation rules', items: [
+        'The trapping wing always becomes the Middle.',
+        'The Middle man always takes the reversal: meet the catch on the half-court side and turn him to the other sideline.',
+        'T always chases. He is the second trapper on every backcourt trap.',
+        'I always has the ball-side line. S always plays deep, shaded to the ball.',
+        'Jobs, not spots. A job is open? The nearest man takes it, and the last man back takes Deep.',
+        'Move while the ball is in the air and be in your new job before the catch.',
+      ] },
+      { t: 'Install it: 4 practices, 15 to 20 minutes each', items: [
+        'Day 1, jobs and Trap 1: walk it 5-on-0. The coach passes to each spot and every player yells his new job before the catch. Then Sideline Trap 2v1 (TD-08) for the trap itself.',
+        'Day 2, the rotation: Diamond Swing (TD-25). No dribbling, whistle every pass, walk, then jog, then live. Ten swings each way before anything else, then 5 defenders vs 7 passers.',
+        'Day 3, Trap 2 and the retreat: add the pass up the line and the sprint out of the trap (TD-09). Live 5-on-5 for points: defense 1 for a turnover or violation, offense 1 for crossing half court and 3 for a layup.',
+        'Day 4, game speed: scrimmage where every made basket means we press. Sub a whole press unit in and out.',
+        'Lost on a rotation? Freeze on the whistle and ask each player his job. If he can\'t say it, he can\'t run it.',
+      ] },
+    ],
+    points: ['Jobs, not spots: yell Trap, Ball, Chase, Middle, Line, Back or Deep on every pass', 'Trap the corner and the half-court sideline. Never trap in the middle',
+      'Trap knee to knee, hands high, no reaching. Fouls kill a press', 'The trapping wing goes to the Middle; T always chases', 'Beaten? Sprint to the paint, not the ball'],
+    ms: 'Press only after made baskets and made free throws: after a miss you can\'t get set. Use it in bursts: after timeouts, to start the second half, or when you need a run. If they beat Trap 1 twice over the top, back it up and make Trap 2 our first trap. Check your league\'s pressing rules.',
+    lake: 'Our 8th grade press. It is not in the Lake HS package (13, 14, the 20 series and the 30 series), but it builds what they need there: trap with your feet, take away the middle, sprint out of the trap and get back to 1.',
+    drills: ['TD-08', 'TD-25', 'TD-09'], source: 'Our 1-2-1-1 install' });
+  DATA.drills.push({ id: 'TD-25', cat: 'TD', name: 'Diamond Swing (Press Rotation Drill)', min: 10, level: 'Intermediate', shuffle: false,
+    values: ['Communication', 'Intelligence', 'Effort'], players: '5 defenders, 5 to 7 passers, backcourt',
+    setup: 'Passers in the backcourt: 1 in back (the inbounder), 2 and 3 in the corners, 4 up the sideline near half court, 5 in the middle at the free-throw line. Defense in its 1-2-1-1 jobs, trapping 2 in the right corner. Passers can\'t dribble.',
+    runs: 'Coach whistles and the ball swings: corner to 1, 1 to the other corner, and back. On every pass the defense yells its new job and has to be in it before the catch. Walk it, then jog, then go live. The offense scores with a completed pass to 4 up the line or 5 in the middle. The defense wins after 5 swings without giving up either. Once they have it, add the skip pass corner to corner, then 2 more passers (5 vs 7).',
+    points: ['The trapping wing always sprints to the Middle', 'The Middle man takes the reversal and turns him: no trap in the middle', 'T always chases. I always has the ball-side line, S always deep', 'Say your job before the catch'],
+    ms: 'Start every press day with 3 minutes of this. Freeze on the whistle and ask each player his job.',
+    drills: ['PR-01'], source: 'Our 1-2-1-1 install' });
 
   // ---------- the Base 10 (the HS staff's whiteboard plays) and our OB plays ----------
   const BASE = { 'PL-01': 'quick hitter', 'PL-02': 'secondary', 'PL-03': 'set', 'PL-04': 'quick hitter', 'PL-05': 'quick hitter', 'PL-06': 'set',
@@ -221,7 +271,8 @@
     if (runs && Object.prototype.hasOwnProperty.call(runs, key)) return !!runs[key];
     const from = fromOf(item);
     if (item.candidate || !from) return false;
-    return LADDER.indexOf(from) <= LADDER.indexOf(team || '8');
+    const t = LADDER.indexOf(team || '8');
+    return LADDER.indexOf(from) <= t && (!item.to || t <= LADDER.indexOf(item.to)); // to = the last level that runs it
   };
 
   // ---------- notes, Lake callouts, values tags and practice templates ----------

@@ -57,6 +57,8 @@ The staff will hand out more plays over the season. Adding one takes three steps
    - `id`: the next free number in its category. Offense is `PL-`, out of bounds `OB-`, half-court defense `ZN-` (add `num: '2'`), full-court defense `PR-` (add `num: '13'`).
    - `type`: one of `transition`, `secondary`, `motion`, `set`, `counter`, `quick hitter`, `delay`. The Playbook groups plays by it.
    - `from`: the lowest level that runs it (`'7'`, `'8'`, `'F'`, `'JV'`, `'V'`). It shows in Our Package for that level and every level above it. A coach can still switch any play on or off from its page ("We run this").
+   - `to` (optional): the highest level that runs it. `from: '8', to: '8'` is 8th grade only, like our 1-2-1-1 press (PR-01).
+   - `more` (optional): extra sections on its page, each `{ t: 'Title', items: ['...'] }` for a list or `{ t: 'Title', rows: [['When', 'What']] }` for a table.
    - Add `confirm: true` while the head coach still has to sign off on it, and `candidate: true` (with `why` and `best` lines) for an option the staff is still choosing between.
 2. **The whiteboard.** Add its diagram to `js/diagrams-8.js` under the same id. The format is described at the top of `js/diagrams-1.js`.
 3. **The check.** Run `node tools/check.js`. It builds every diagram and checks that `from`, `type` and every drill link are valid.

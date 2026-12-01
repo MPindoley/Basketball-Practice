@@ -647,3 +647,23 @@ Object.assign(DIAGRAMS, {
     },
   });
 })();
+// TD-25 Diamond Swing: the 1-2-1-1 rotation drill. Passers can't dribble. Same jobs and spots as PR-01.
+Object.assign(DIAGRAMS, {
+  'TD-25': {
+    court: 'f',
+    p: { 1: [-1, 5], '2*': [19, 8], 3: [-18.5, 9], 4: [21, 38], 5: [0, 22], xT: [15.7, 7.4], xW1: [20.6, 11.8], xW2: [3, 17.5], xI: [16, 29], xS: [6, 58] },
+    z: [[[15, 0], [25, 19], 'Trap 1'], [[-25, 0], [-15, 19], 'Trap 1']],
+    s: [
+      ['Start in Trap 1 on 2. Whistle: 2 swings it back to 1. Ball: W2, turn him left. Chase: T. Middle: W1. I and S slide left.',
+        [['p', '2', '1'], ['c', 'xW2', [-0.6, 9.6]], ['c', 'xT', [3.6, 4.6]], ['c', 'xW1', [3, 17.5]], ['c', 'xI', [-16, 29]], ['c', 'xS', [-6, 58]], ['c', '4', [-21, 38]]]],
+      ['1 to 3 in the corner: trap. Trap: W2 + T. Middle: W1. Line: I. Deep: S. Same press, flipped.',
+        [['p', '1', '3'], ['c', 'xW2', [-20.6, 12.8]], ['c', 'xT', [-15.6, 7.8]], ['c', 'xW1', [-3, 17.5]]]],
+      ['3 swings it back to 1. Ball: W1, turn him right. Chase: T. Middle: W2. I and S slide right.',
+        [['p', '3', '1'], ['c', 'xW1', [0.6, 9.6]], ['c', 'xT', [-3.6, 4.6]], ['c', 'xW2', [-3, 17.5]], ['c', 'xI', [16, 29]], ['c', 'xS', [6, 58]], ['c', '4', [21, 38]]]],
+      ['1 to 2: trap. Back where you started. Defense wins after 5 swings without a pass to 4 up the line or 5 in the middle.',
+        [['p', '1', '2'], ['c', 'xW1', [20.6, 11.8]], ['c', 'xT', [15.7, 7.4]], ['c', 'xW2', [3, 17.5]]]],
+      ['Skip, 2 to 3: same jobs, faster. W2 runs at the catch, T chases along the baseline, W1 to the Middle, I and S slide. Move on the flight.',
+        [['p', '2', '3'], ['c', 'xW2', [-20.4, 12.8]], ['c', 'xT', [8, 3], [-15.6, 7.8]], ['c', 'xW1', [-3, 17.5]], ['c', 'xI', [-16, 29]], ['c', 'xS', [-6, 58]], ['c', '4', [-21, 38]]]],
+    ],
+  },
+});
