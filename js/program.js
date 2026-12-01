@@ -453,6 +453,13 @@
         message: 'Dominate effort plays.',
         items: ['WU-01', 'WU-04', 'FC-02', 'BH-08', 'BR-01', 'SS-01', 'LM-01', 'RB-06', 'BR-01', 'TR-22', 'CG-03', 'BR-01', 'LM-02', 'LM-04', 'BR-02'] },
     );
+    // The usual 2-hour day, first in the list. Exactly 120 minutes at default drill times, water every 20-26.
+    DATA.templates.unshift(
+      { id: 'plan10', name: 'Regular Day', title: 'Regular Day: Skills, Pack Line, Boards, Laker & Lions, Live',
+        focus: 'Handle pressure and finish through contact, pack line D that talks, own the glass, flow from transition into Laker and Lions, beat the press, then play it live and value every possession.',
+        message: 'Communication + Intelligence + Effort = Non-Negotiables',
+        items: ['WU-01', 'WU-02', 'BH-08', 'FN-21', 'PA-22', 'BR-01', 'LB-04', 'LM-03', 'RB-06', 'BR-01', 'LB-08', 'OB-13', 'BR-01', 'PL-19', 'PL-18', 'BR-01', 'LM-05', 'SH-10', 'BR-02'] },
+    );
 
   // ---------- Shuffle (js/app.js) trades a drill only for one that does the same job ----------
   // Lake Breakdowns hold offense and defense, so the offense ones get their own side: a D install stays a D install.
