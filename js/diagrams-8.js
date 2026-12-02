@@ -667,3 +667,32 @@ Object.assign(DIAGRAMS, {
     ],
   },
 });
+// Beaver (press break) and Holiday (BLOB), from the coach's drawings. Holiday step 3 is the other read, so it starts where step 1 ended.
+Object.assign(DIAGRAMS, {
+  'OB-15': {
+    court: 'f',
+    p: { '3*': [-9, -2.5], 4: [-6.5, 17], 2: [-6.5, 20.5], 1: [20, 19], 5: [21, 44] },
+    s: [
+      ['Get open: 1 sprints across the free-throw line and comes off the stack to the left side. 4 releases deep up the left side. 2 curls around 4 into the lane.',
+        [['c', '1', [6, 21], [-3, 23.5], [-10, 22], [-18, 14]], ['c', '4', [-8, 32], [-13, 56]], '|', ['c', '2', [-9, 18.5], [-8, 13], [-2.5, 10.5]]]],
+      ['3 hits 1 on the left side (or 2 in the lane if he is open). 2 slides to the right side of the lane as the release. 5 flashes from the right sideline to the middle.',
+        [['p', '3', '1'], '|', ['c', '2', [8, 9]], ['c', '5', [16, 36], [6, 27]]]],
+      ['Then the middle: 1 hits 5. 5 turns and attacks up the floor, looking for 4 deep, while 1 and 2 fill the lanes.',
+        [['p', '1', '5'], '|', ['d', '5', [3, 42]], ['c', '1', [-12, 26], [-16, 40]], ['c', '2', [12, 24], [15, 38]]]],
+    ],
+  },
+  'OB-16': {
+    p: { '3*': [-8, -3], 5: [-7.5, 7], 4: [-6.5, 19], 2: [0, 19], 1: [6.5, 19] },
+    s: [
+      ['5 pops out to the left corner. 4 and 1 pinch in toward 2 and screen his man.',
+        [['c', '5', [-17, 5]], ['s', '4', [-2.6, 19.5]], ['s', '1', [2.6, 19.5]]]],
+      ['2 reads it. His man trails: dive down the middle to the rim. 3 hits 2 for the layup.',
+        [['c', '2', [0, 13], [0.5, 6.5]], '|', ['p', '3', '2'], '|', ['sh', '2']]],
+      ['Or they sag: 2 pops out to the left slot. 4 and 1, shoulder to shoulder, cross to the blocks: 4 to the right block, 1 to the left.',
+        [['c', '2', [-6, 24], [-15, 24]], '|', ['c', '4', [1, 15], [6.5, 8]], ['c', '1', [-1, 15], [-6.5, 8]]], 1],
+      ['3 hits whoever is open on the block. Nothing there? Hit 5 in the corner or 2 up top and reset.',
+        [['p', '3', '1'], '|', ['sh', '1']]],
+    ],
+  },
+});
+
