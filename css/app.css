@@ -77,6 +77,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; m
 .sync { font-size: 12px; color: var(--faint); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); display: inline-block; }
 .sync.on i { background: var(--ok); }
+.sync-btn { all: unset; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.sync-btn:focus-visible { outline: 2px solid var(--off); outline-offset: 3px; border-radius: 4px; }
 
 main {
   flex: 1; width: 100%; max-width: 1180px; margin: 0 auto;

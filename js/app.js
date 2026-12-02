@@ -121,7 +121,42 @@
     if (rerender) render();
   }
 
-  // ---------- sync through the artifact's per-person store (claude.ai); local-only elsewhere ----------
+  // ---------- sync: the artifact's per-person store on claude.ai, or the coach's Supabase project on GitHub Pages ----------
+  // The Supabase key is the public (anon/publishable) one; row level security keeps each account to its own row.
+  // An empty url keeps this copy on the device. Table and policies: see README, "Sync on GitHub Pages".
+  const CLOUD = { url: '', key: '' };
+  const CKEY = 'practicebook.cloud', onPages = () => !!CLOUD.url && !window.claude;
+  const cloud = {
+    pull: null,
+    get s() { return read(CKEY); },
+    async auth(path, body) {
+      const r = await fetch(CLOUD.url + '/auth/v1/' + path, { method: 'POST', headers: { apikey: CLOUD.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.msg || j.error_description || j.message || 'Could not reach the sync server.');
+      return j;
+    },
+    keep(j) { write(CKEY, { at: j.access_token, rt: j.refresh_token, exp: Date.now() + j.expires_in * 1000, id: j.user.id, email: j.user.email }); },
+    async rest(method, query, body) {
+      let s = this.s;
+      if (!s) throw new Error('Signed out');
+      if (Date.now() > s.exp - 60000) { this.keep(await this.auth('token?grant_type=refresh_token', { refresh_token: s.rt })); s = this.s; }
+      const r = await fetch(CLOUD.url + '/rest/v1/practicebook' + query, { method, body: body && JSON.stringify(body),
+        headers: { apikey: CLOUD.key, Authorization: 'Bearer ' + s.at, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' } });
+      if (!r.ok) throw new Error('Sync server said ' + r.status);
+      return method === 'GET' ? r.json() : null;
+    },
+    // same shape as the Claude store's doc ref, so sync below runs one code path for both; refetches when the app comes back into view
+    ref() {
+      let emit = () => {}, fail = () => {};
+      const snap = st => emit({ metadata: {}, exists: !!st, data: () => ({ state: st }) });
+      this.pull = () => this.rest('GET', '?select=state&user_id=eq.' + this.s.id).then(rows => snap(rows[0] && rows[0].state), fail);
+      return {
+        onSnapshot(cb, err) { emit = cb; fail = err; cloud.pull(); },
+        set: body => this.rest('POST', '?on_conflict=user_id', { user_id: this.s.id, state: body.state }).then(() => snap(body.state)),
+      };
+    },
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && cloud.pull && cloud.s) cloud.pull(); });
   const merge = (to, from) => ['plans', 'custom', 'notes', 'installed', 'runs', 'confirmed', 'edits'].forEach(k => {
     to[k] = to[k] || {};
     for (const id in from[k] || {}) if (!(id in to[k])) to[k][id] = from[k][id];
@@ -129,11 +164,14 @@
   const sync = {
     ref: null, on: false, timer: 0, chain: Promise.resolve(), first: true,
     async init() {
-      if (!window.claude || !window.claude.use) return;
-      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-      const id = user && db ? await user.id() : null;
-      if (!id) return;
-      this.ref = db.doc('data/users/' + id + '/state');
+      if (window.claude && window.claude.use) {
+        const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+        const id = user && db ? await user.id() : null;
+        if (!id) return;
+        this.ref = db.doc('data/users/' + id + '/state');
+      } else if (onPages() && cloud.s) this.ref = cloud.ref();
+      else return;
+      this.first = true;
       this.ref.onSnapshot(snap => {
         if (snap.metadata.hasPendingWrites || snap.metadata.fromCache) return;
         this.on = true; paintSync();
@@ -170,7 +208,8 @@
     const el = $('#sync');
     if (!el) return;
     el.className = 'sync' + (sync.on ? ' on' : '');
-    el.innerHTML = `<i></i>${sync.on ? 'Synced to your account' : 'Saved on this device'}`;
+    const txt = sync.on ? 'Synced to your account' : onPages() && !cloud.s ? 'Sign in to sync' : 'Saved on this device';
+    el.innerHTML = onPages() ? `<button type="button" class="sync-btn" data-act="cloud"><i></i>${txt}</button>` : `<i></i>${txt}`;
   }
 
   // ---------- UI scaffolding ----------
@@ -1280,7 +1319,42 @@
   }
 
   // ---------- events ----------
+  async function cloudGo(up) {
+    const f = $('#cloudform');
+    if (!f.reportValidity()) return;
+    const email = f.email.value.trim(), password = f.password.value;
+    try {
+      const j = await cloud.auth(up ? 'signup' : 'token?grant_type=password', { email, password });
+      if (!j.access_token) { toast('Check your email to confirm your account, then sign in here.'); return; }
+      cloud.keep(j);
+      closeSheet(); paintSync(); toast('Signed in. Syncing this device.');
+      sync.init().catch(() => {});
+    } catch (e) { toast(e.message); }
+  }
   const ACT = {
+    cloud: () => {
+      const s = cloud.s;
+      const bd = sheet(`<h2>Sync across devices</h2>${s
+        ? `<p class="muted">Signed in as <b>${esc(s.email)}</b>. Your plans, notes and plays sync to every device you sign in on.</p>
+          <button class="btn primary block" data-act="cloudnow">Sync now</button>
+          <button class="btn block" style="margin-top:8px" data-act="cloudout">Sign out on this device</button>`
+        : `<p class="muted">Sign in once on each device (computer, phone, tablet) and your plans, notes and plays follow you.</p>
+          <form id="cloudform" style="display:grid;gap:10px">
+            <label class="lbl">Email<input class="field" type="email" name="email" autocomplete="username" required></label>
+            <label class="lbl">Password<input class="field" type="password" name="password" autocomplete="current-password" minlength="6" required></label>
+            <button class="btn primary block" type="submit">Sign in</button>
+            <button class="btn block" type="button" data-act="cloudup">Create account</button>
+          </form>`}`);
+      const f = $('#cloudform', bd);
+      if (f) f.addEventListener('submit', e => { e.preventDefault(); cloudGo(false); });
+    },
+    cloudup: () => cloudGo(true),
+    cloudnow: () => { closeSheet(); sync.init().then(() => toast('Synced.'), () => toast('Could not reach the sync server.')); },
+    cloudout: () => {
+      try { localStorage.removeItem(CKEY); } catch (e) { /* nothing stored */ }
+      sync.ref = null; sync.on = false; cloud.pull = null;
+      closeSheet(); paintSync(); toast('Signed out. Changes stay on this device.');
+    },
     open: el => { closeSheet(); goDrill(el.dataset.id); },
     closedetail: () => closeDetail(),
     bplay: el => { const c = el.closest('.board-scope')._ctl; c.playing ? c.pause() : c.play(); },
