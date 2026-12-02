@@ -510,6 +510,27 @@
         focus: 'Handle pressure and finish through contact, pack line D that talks, own the glass, flow from transition into Laker and Lions, beat the press, then play it live and value every possession.',
         message: 'Communication + Intelligence + Effort = Non-Negotiables',
         items: ['WU-01', 'WU-02', 'BH-08', 'FN-21', 'PA-22', 'BR-01', 'LB-04', 'LM-03', 'RB-06', 'BR-01', 'LB-08', 'OB-13', 'BR-01', 'PL-19', 'PL-18', 'BR-01', 'LM-05', 'SH-10', 'BR-02'] },
+      // The rest of the 2-hour family. Each is exactly 120 minutes at default drill times (tools/check.js holds them to it).
+      { id: 'plan11', name: 'Defense Day', title: 'Defense Day: Feet, Pack Line, Switch, Boards, Press',
+        focus: 'Stance and closeouts, pack line shell that talks, switch everything, finish every stop with a box out, get back in transition, run the 1-2-1-1 rotations, then compete for stops.',
+        message: 'A defensive possession is not complete until we secure the ball.',
+        items: ['WU-01', 'PD-01', 'PD-02', 'PD-11', 'LB-04', 'BR-01', 'LB-01', 'LB-03', 'BR-01', 'LB-02', 'LM-03', 'RB-06', 'BR-01', 'TR-09', 'TD-25', 'TD-09', 'BR-01', 'TD-04', 'LM-04', 'BR-02'] },
+      { id: 'plan12', name: 'Offense Day', title: 'Offense Day: Skills, Reads, Flow, Laker & Lions',
+        focus: 'Handle pressure, finish and shoot, make the right read off the drive and the ball screen, flow from transition into motion, run Laker and Lions, then play it live.',
+        message: 'Smart teams win, dumb teams lose.',
+        items: ['WU-01', 'WU-02', 'BH-21', 'FN-21', 'SH-21', 'BR-01', 'PA-22', 'SS-07', 'SS-09', 'BR-01', 'PL-12', 'LB-08', 'BR-01', 'PL-19', 'PL-18', 'BR-01', 'LM-05', 'SH-11', 'SH-10', 'BR-02'] },
+      { id: 'plan13', name: 'Install Day', title: 'Install Day: New Sets and Out-of-Bounds Plays',
+        focus: 'Put in new plays: walk, then dummy defense, then live. Swap in whatever you are installing (the Laker series and Doc are in by default), review Laker and Lions so the new ones fit, then scrimmage and make them run it.',
+        message: 'Smart teams win, dumb teams lose.',
+        items: ['WU-01', 'WU-02', 'PA-22', 'FN-02', 'TO-01', 'BR-01', 'PL-20', 'TO-04', 'PL-21', 'BR-01', 'OB-14', 'SP-02', 'OB-13', 'BR-01', 'PL-19', 'PL-18', 'BR-01', 'LM-05', 'LM-04', 'BR-02'] },
+      { id: 'plan14', name: 'Game Prep', title: 'Game Prep: The Day Before',
+        focus: 'Sharp, not tired. Shoot it well, walk their offense in the shell, defend their out-of-bounds plays, run our sets, out-of-bounds plays and press break clean, refresh the press rotations, and finish with end-of-game situations.',
+        message: 'How we play, not who we play.',
+        items: ['WU-01', 'WU-02', 'SH-03', 'SH-04', 'FN-21', 'BR-01', 'TD-01', 'LB-07', 'BR-01', 'PL-19', 'PL-18', 'BR-01', 'OB-14', 'OB-05', 'OB-13', 'BR-01', 'TD-25', 'SP-03', 'SH-10', 'BR-02'] },
+      { id: 'plan15', name: 'Situations Day', title: 'Situations Day: SLOBs, BLOBs, Press, Plays, Scrimmage',
+        focus: 'Game situations: run and defend our out-of-bounds plays, press and break the press, run sets on a short clock, play end-of-game situations, then scrimmage for bonus points.',
+        message: 'Be the hammer, not the nail.',
+        items: ['WU-01', 'WU-02', 'BH-08', 'FN-21', 'SH-02', 'BR-01', 'OB-14', 'OB-05', 'LB-07', 'BR-01', 'PR-01', 'OB-13', 'BR-01', 'PL-19', 'SP-22', 'BR-01', 'SP-03', 'CG-04', 'SH-10', 'BR-02'] },
     );
 
   // ---------- Shuffle (js/app.js) trades a drill only for one that does the same job ----------

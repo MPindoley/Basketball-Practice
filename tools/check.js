@@ -89,6 +89,11 @@ for (const d of DATA.drills) {
   for (const v of d.values || []) if (!P.VALUES.includes(v)) fail(`${d.id}: "${v}" is not one of the six values`);
   if (d.candidate) for (const team of P.LADDER) if (DATA.runsHere(d, team, {})) fail(`${d.id}: a candidate is in Our Package without the coach switching it on`);
 }
+for (const t of DATA.templates.filter(t => ['plan10', 'plan11', 'plan12', 'plan13', 'plan14', 'plan15'].includes(t.id))) { // the 2-hour family
+  const ids = t.items.map(id => DATA.drills.find(d => d.id === id));
+  if (ids.some(d => !d)) fail(`${t.id}: unknown drill in items`);
+  else if (ids.reduce((a, d) => a + d.min, 0) !== 120) fail(`${t.id} ${t.name}: ${ids.reduce((a, d) => a + d.min, 0)} min, not 120`);
+}
 { // to: an 8th-grade-only item runs at 8th, not at 7th or Freshman
   const only8 = { from: '8', to: '8' };
   if (!DATA.runsHere(only8, '8', {}) || DATA.runsHere(only8, '7', {}) || DATA.runsHere(only8, 'F', {})) fail('runsHere: from/to should limit an item to 8th grade');
