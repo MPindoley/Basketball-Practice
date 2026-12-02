@@ -124,7 +124,7 @@
   // ---------- sync: the artifact's per-person store on claude.ai, or the coach's Supabase project on GitHub Pages ----------
   // The Supabase key is the public (anon/publishable) one; row level security keeps each account to its own row.
   // An empty url keeps this copy on the device. Table and policies: see README, "Sync on GitHub Pages".
-  const CLOUD = { url: '', key: '' };
+  const CLOUD = { url: 'https://pvmbxxefqlcufumqhijj.supabase.co', key: 'sb_publishable_uUqtfbcgQe4z1olEeB3FpQ_sDn1Fq1N' };
   const CKEY = 'practicebook.cloud', onPages = () => !!CLOUD.url && !window.claude;
   const cloud = {
     pull: null,

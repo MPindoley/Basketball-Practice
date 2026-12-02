@@ -9,7 +9,7 @@ const srv = http.createServer((req, res) => {
   fs.readFile(f, (err, buf) => {
     if (err) { res.writeHead(404); return res.end(); }
     let body = buf;
-    if (f.endsWith('app.js')) body = buf.toString().replace("const CLOUD = { url: '', key: '' };", `const CLOUD = { url: '${SB}', key: 'anon-test' };`);
+    if (f.endsWith('app.js')) body = buf.toString().replace(/const CLOUD = \{[^}]*\};/, `const CLOUD = { url: '${SB}', key: 'anon-test' };`);
     res.writeHead(200, { 'Content-Type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html' });
     res.end(body);
   });
