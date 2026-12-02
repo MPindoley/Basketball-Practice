@@ -106,7 +106,7 @@
   // program settings: our team, "We run this" overrides, Our 5, cleared "Staff to confirm" tags
   const fresh = () => ({ team: '8', runs: {}, our5: [], confirmed: {}, sheet: { title: '', ids: [] }, edits: {} }); // sheet: the plays picked for the printed play sheet
   function seed() {
-    const p = planFrom('plan1');
+    const p = planFrom('plan10');
     return { v: 1, updated: 0, plans: { [p.id]: p }, current: p.id, custom: {}, notes: {}, installed: {}, sketch: { full: false, h: [], f: [] }, ...fresh() };
   }
   // saved or synced state from before the program lacks the new keys; an unknown team would empty Our Package
@@ -1347,7 +1347,6 @@
     newplan: () => {
       const tot = t => t.items.reduce((a, id) => a + BY_ID[id].min, 0);
       sheet(`<h2>New practice</h2><p class="muted" style="margin:0">Your current plan stays saved.</p>
-        <button class="opt" data-act="mkplan" data-v="blueprint"><span class="n">90</span><span><b>90-minute blueprint</b><small>One block per group: tap each block to pick the drill.</small></span></button>
         ${DATA.templates.map(t => `<button class="opt" data-act="mkplan" data-v="${t.id}"><span class="n num">${tot(t)}</span><span><b>${esc(t.name)}</b><small>${esc(t.focus)}</small></span></button>`).join('')}
         <button class="opt" data-act="mkplan" data-v="blank"><span class="n">0</span><span><b>Blank plan</b><small>Start empty and add drills from the library.</small></span></button>`);
     },
