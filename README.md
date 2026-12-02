@@ -17,7 +17,7 @@ Open `index.html` in a browser, or host the folder anywhere that serves static f
 
 **GitHub Pages** (free): in the repository go to *Settings → Pages*, set *Source* to *Deploy from a branch*, pick this branch and the `/ (root)` folder, and save. The app appears at `https://<your-user>.github.io/Basketball-Practice/` a minute later. On an iPhone or iPad open that link in Safari, tap *Share → Add to Home Screen*; on Android use Chrome's *Install app*.
 
-Plans, notes, your own plays and drills, and your edits save in the browser on that device. When the app runs as a claude.ai artifact it also syncs them to your Claude account, so a play you save on one device shows up on your phone, tablet and computer (open the same Claude link on each; sheet photos go to the artifact's file storage so they sync too). The GitHub Pages copy keeps everything on the device it was made on. To move plays from one copy to the other, use **Move plays** in the Playbook: **Copy my plays** in the copy that has them, then paste them in the other.
+Plans, notes, your own plays and drills, and your edits save in the browser on that device. When the app runs as a claude.ai artifact it also syncs them to your Claude account, so a play you save on one device shows up on your phone, tablet and computer (open the same Claude link on each; sheet photos go to the artifact's file storage so they sync too). The GitHub Pages copy keeps everything on the device it was made on, unless you turn on sync with Supabase (below). To move plays from one copy to the other, use **Move plays** in the Playbook: **Copy my plays** in the copy that has them, then paste them in the other.
 
 ## Update the drill library
 
@@ -62,3 +62,26 @@ The staff will hand out more plays over the season. Adding one takes three steps
    - Add `confirm: true` while the head coach still has to sign off on it, and `candidate: true` (with `why` and `best` lines) for an option the staff is still choosing between.
 2. **The whiteboard.** Add its diagram to `js/diagrams-8.js` under the same id. The format is described at the top of `js/diagrams-1.js`.
 3. **The check.** Run `node tools/check.js`. It builds every diagram and checks that `from`, `type` and every drill link are valid.
+
+## Sync on GitHub Pages (Supabase)
+
+The GitHub Pages copy can sync plans, notes and plays across devices through a free Supabase project. Each coach signs in once per device with an email and password.
+
+1. In Supabase, create a project, then run this in the **SQL Editor**:
+   ```sql
+   create table public.practicebook (
+     user_id uuid primary key default auth.uid() references auth.users on delete cascade,
+     state jsonb not null
+   );
+   alter table public.practicebook enable row level security;
+   create policy "read own" on public.practicebook for select to authenticated using (auth.uid() = user_id);
+   create policy "add own" on public.practicebook for insert to authenticated with check (auth.uid() = user_id);
+   create policy "update own" on public.practicebook for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+   grant select, insert, update on public.practicebook to authenticated;
+   ```
+2. **Authentication → URL Configuration**: set the Site URL to the GitHub Pages address.
+3. Put the Project URL and the **anon / publishable** key in `CLOUD` at the top of the sync section in `js/app.js`. That key is public by design; row level security keeps each account to its own row. Never put the service_role / secret key in the app.
+4. Open the app, tap **Sign in to sync** in the top bar, and create an account. Confirm it from the email, then sign in on each device.
+
+Once every coach has an account, you can turn off new sign-ups in **Authentication → Sign In / Providers**. `node tools/sync-test.js` checks two devices syncing against a stand-in server.
+
