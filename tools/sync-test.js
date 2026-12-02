@@ -16,7 +16,8 @@ const srv = http.createServer((req, res) => {
 }).listen(8765);
 const db = {}, calls = [];
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*', 'Content-Type': 'application/json' };
-const session = { access_token: 'at', refresh_token: 'rt', expires_in: 3600, user: { id: 'U1', email: 'coach@example.com' } };
+const who = email => email === 'other@example.com' ? 'U2' : 'U1';
+const session = id => ({ access_token: 'at-' + id, refresh_token: 'rt-' + id, expires_in: 3600, user: { id, email: id === 'U2' ? 'other@example.com' : 'coach@example.com' } });
 async function mock(ctx) {
   await ctx.route(SB + '/**', async route => {
     const r = route.request(), u = r.url(), m = r.method();
@@ -24,11 +25,12 @@ async function mock(ctx) {
     calls.push(m + ' ' + u.replace(SB, ''));
     if (r.headers().apikey !== 'anon-test') return route.fulfill({ status: 401, headers: cors, body: '{}' });
     if (u.includes('/auth/v1/signup') || u.includes('grant_type=password') || u.includes('grant_type=refresh_token'))
-      return route.fulfill({ status: 200, headers: cors, body: JSON.stringify(session) });
+      return route.fulfill({ status: 200, headers: cors, body: JSON.stringify(session(u.includes('refresh') ? JSON.parse(r.postData()).refresh_token.slice(3) : who(JSON.parse(r.postData()).email))) });
     if (u.includes('/rest/v1/practicebook')) {
-      if (r.headers().authorization !== 'Bearer at') return route.fulfill({ status: 401, headers: cors, body: '{}' });
-      if (m === 'GET') return route.fulfill({ status: 200, headers: cors, body: JSON.stringify(db.U1 ? [{ state: db.U1 }] : []) });
-      if (m === 'POST') { const b = JSON.parse(r.postData()); db[b.user_id] = b.state; return route.fulfill({ status: 201, headers: cors, body: '' }); }
+      const id = (r.headers().authorization || '').replace('Bearer at-', ''); // row level security: a token only reaches its own row
+      if (!['U1', 'U2'].includes(id)) return route.fulfill({ status: 401, headers: cors, body: '{}' });
+      if (m === 'GET') return route.fulfill({ status: 200, headers: cors, body: JSON.stringify(db[id] ? [{ state: db[id] }] : []) });
+      if (m === 'POST') { const b = JSON.parse(r.postData()); if (b.user_id !== id) return route.fulfill({ status: 403, headers: cors, body: '{}' }); db[id] = b.state; return route.fulfill({ status: 201, headers: cors, body: '' }); }
     }
     route.fulfill({ status: 404, headers: cors, body: '{}' });
   });
@@ -36,8 +38,8 @@ async function mock(ctx) {
 const plans = p => p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('practicebook.v1')).plans).map(x => x.name).sort().join(', '));
 const pill = p => p.evaluate(() => document.querySelector('#sync').textContent.trim());
 const wait = ms => new Promise(r => setTimeout(r, ms));
-async function signIn(p, create) {
-  await p.click('#sync button'); await p.fill('#cloudform input[name=email]', 'coach@example.com'); await p.fill('#cloudform input[name=password]', 'hoops123');
+async function signIn(p, create, email = 'coach@example.com') {
+  await p.click('#sync button'); await p.fill('#cloudform input[name=email]', email); await p.fill('#cloudform input[name=password]', 'hoops123');
   if (create) await p.click('[data-act="cloudup"]'); else await p.click('#cloudform button[type=submit]');
   await wait(2200);
 }
@@ -71,6 +73,13 @@ async function signIn(p, create) {
   await pa.evaluate(() => document.querySelector('[data-act="cloudout"]').click()); await wait(300);
   check('sign out keeps local plans', await plans(pa) === 'Defense Day, Offense Day, Regular Day');
   check('pill after sign out', await pill(pa) === 'Sign in to sync', await pill(pa));
+  await signIn(pa, true, 'other@example.com');
+  check('a second coach on this device does not get the first coach\'s plans', await plans(pa) === 'Regular Day', await plans(pa));
+  check('and none of them land in the second account', !!db.U2 && Object.keys(db.U2.plans).length === 1, db.U2 ? Object.values(db.U2.plans).map(x => x.name).join(', ') : 'nothing stored');
+  await pa.evaluate(() => document.querySelector('#sync button').click()); await wait(200);
+  await pa.evaluate(() => document.querySelector('[data-act="cloudout"]').click()); await wait(300);
+  await signIn(pa, false);
+  check('the first coach signs back in and has his plans again', await plans(pa) === 'Defense Day, Offense Day, Regular Day', await plans(pa));
   check('no page errors', errs.length === 0, errs.join(' / '));
   await b.close(); srv.close();
   console.log(ok ? 'ALL PASS' : 'SOMETHING FAILED');

@@ -125,7 +125,7 @@
   // The Supabase key is the public (anon/publishable) one; row level security keeps each account to its own row.
   // An empty url keeps this copy on the device. Table and policies: see README, "Sync on GitHub Pages".
   const CLOUD = { url: 'https://pvmbxxefqlcufumqhijj.supabase.co', key: 'sb_publishable_uUqtfbcgQe4z1olEeB3FpQ_sDn1Fq1N' };
-  const CKEY = 'practicebook.cloud', onPages = () => !!CLOUD.url && !window.claude;
+  const CKEY = 'practicebook.cloud', OKEY = 'practicebook.owner', onPages = () => !!CLOUD.url && !window.claude; // owner: the account whose data is on this device
   const cloud = {
     pull: null,
     get s() { return read(CKEY); },
@@ -1327,6 +1327,14 @@
       const j = await cloud.auth(up ? 'signup' : 'token?grant_type=password', { email, password });
       if (!j.access_token) { toast('Check your email to confirm your account, then sign in here.'); return; }
       cloud.keep(j);
+      // Another coach's data on this device: park it under their id and never push it into this account. A device that never synced is claimed by the first sign-in.
+      const owner = read(OKEY);
+      if (owner && owner !== j.user.id) {
+        write(KEY + '.' + owner, state);
+        state = load(read(KEY + '.' + j.user.id) || seed());
+        write(KEY, state); write(SKEY, 0); render();
+      }
+      write(OKEY, j.user.id);
       closeSheet(); paintSync(); toast('Signed in. Syncing this device.');
       sync.init().catch(() => {});
     } catch (e) { toast(e.message); }
