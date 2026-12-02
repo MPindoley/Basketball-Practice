@@ -617,6 +617,7 @@
         <button class="speed" data-act="bspeed" aria-label="Playback speed">${speed === 1 ? '1×' : '½×'}</button>
       </div>
       <div class="caption" aria-live="polite"><b>1</b><span></span></div>
+      ${dg.t ? '<ul class="think" aria-live="polite"></ul>' : ''}
       ${LEGEND}
     </div>`;
   }
@@ -629,6 +630,7 @@
         const cap = $('.caption', scope);
         $('b', cap).textContent = i + 1;
         $('span', cap).textContent = dg.s[i][0];
+        if (dg.t) $('.think', scope).innerHTML = (dg.t[i] || []).map(([who, txt]) => `<li><b>${esc(who)}</b> ${esc(txt)}</li>`).join(''); // each defender's job and thinking at this step
         $$('.steps-dots button', scope).forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', seen.has(k) && k !== i); });
         const pb = $('.play', scope);
         pb.innerHTML = playing ? I.pause : I.play;

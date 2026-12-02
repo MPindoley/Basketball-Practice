@@ -26,6 +26,7 @@ for (const [id, dg] of Object.entries(DIAGRAMS)) {
   let model;
   try { model = Court.build({ ...dg, id }); } catch (e) { fail(e.message); continue; }
   if (!model.steps.length) fail(`${id}: no steps`);
+  if (dg.t && (dg.t.length !== dg.s.length || dg.t.some(st => !st.every(r => r.length === 2 && r[1].length <= 220)))) fail(`${id}: t needs one list of [player, thought] per step, each 220 characters or less`);
   if (Court.stills({ ...dg, id }).length !== model.steps.length) fail(`${id}: play sheet stills do not match the steps`);
   const H = model.full ? 94 : 47;
   model.steps.forEach((st, si) => {
