@@ -152,6 +152,49 @@
     {"id": "OB-15", "cat": "OB", "name": "Beaver (Press Break)", "min": 7, "level": "Intermediate", "players": "5 players vs a full-court press, baseline out of bounds after the other team scores", "setup": "3 takes the ball out to the left of the basket. 4 and 2 stack at the left elbow, 4 on top. 1 is on the right side at the free-throw line extended. 5 is up the right sideline near half court.", "runs": "1. Get open: 1 sprints across the free-throw line and comes off the stack, curling out to the left side for the inbound. 2 curls around 4 into the lane, coming to the ball. 4 releases deep up the left side. 2. 3 inbounds to 1 on the left side, or to 2 in the lane if he is open. 2 slides to the right side of the lane as the release. 5 flashes from the right sideline to the middle. 3. Then the middle: 1 hits 5 in the middle. 5 turns and attacks up the floor, looking for 4 deep, while 1 and 2 fill the lanes.", "points": ["1: sprint across and use the stack. Catch on the move", "2: curl around 4 and come to the ball", "4: release deep on the left: the long outlet", "5: flash to the middle as soon as the ball hits the side", "Catch the middle, turn, look deep"], "ms": "Walk it 5v0: the stack and 1's cut first, then the middle flash. Then run it live against our 1-2-1-1 so both units learn it.", "source": "Lake 8th grade staff (the coach's own press break)", "from": "8", "drills": ["SP-01"], "confirm": true},
   );
 
+  // ---------- Zip and Rocket: the coach's zone press breaks. Same four jobs and reads, different starts ----------
+  {
+    const which = { t: 'Which break?', items: [
+      'Man in the middle of their front line (1-2-1-1, 1-2-2): Zip (OB-17), the 2-guard break. Our two guards go on both sides of him.',
+      'Hole in the middle of their front line (2-1-2, 2-2-1): Rocket (OB-18), the 3-guard break. 2 sits in the hole.',
+      'Not sure? Run Rocket. Three guards back is the safer mistake.',
+    ] };
+    const jobs = { t: 'The four jobs', note: 'Once the ball is in, both breaks fill the same four jobs. Yell your job on every pass.', rows: [
+      ['Back', 'A step behind the ball, toward the middle. The reversal when the ball is trapped. Always the passer: after the inbound, 4.'],
+      ['Middle', 'In the gap just past their front line, facing the ball. The best pass: catch, turn and attack.'],
+      ['Line', 'Ball-side sideline, 10 to 15 feet ahead of the ball, coming back to meet it. Catch and pass; no dribble needed.'],
+      ['Long', 'Deep on the weak side, past their last line. Throw it only in a straight line with nobody under it.'],
+      ['The swap', 'Ball changes sides: Line and Long trade jobs. Everyone else keeps his job on the new side.'],
+    ] };
+    const zones = { t: 'Catch zones, not trap zones', items: [
+      'Catch zones: the free-throw line extended up to the top of the key, a step inside each sideline, and the middle.',
+      'Trap zones: the corners below the free-throw line extended, and the sideline at half court. Never catch there and never dribble into them.',
+    ] };
+    const trapped = { t: 'Ball handler rules', items: [
+      'Catch, chin it, face up. See the floor before you dribble.',
+      'Dribble only to go forward into open space or to beat the trap before it closes. Never toward the sideline or the corner.',
+      'Trapped: stay low, ball high or low (never between the two defenders), pivot away, pass fake, then hit Back or Middle.',
+      'Short, sharp passes. No crosscourt lobs, and never jump to pass.',
+      'Past their front line? Attack. Score off the press and they stop pressing.',
+    ] };
+    DATA.drills.push(
+      { id: 'OB-17', cat: 'OB', name: 'Zip (Press Break vs 1-2-1-1, 1-2-2)', min: 8, level: 'Intermediate', from: '8',
+        players: '5 players vs a zone press with a man in the middle of the front line (1-2-1-1, 1-2-2), baseline out of bounds',
+        setup: '4 (a big who can pass and dribble) takes it out to the left of the basket. The other four stack in the middle of the lane, front to back: 2 just inside the free-throw line, then 1, 3 and 5.',
+        runs: "1. Break the stack on 4's slap: 2 breaks to the ball-side catch zone, 1 to the other catch zone, and 3 and 5 sprint to half court, one on each sideline. 2. 4 hits the open guard at the free-throw line extended. 3. Fill the four jobs: 4 is Back, the other guard is Middle, the ball-side half-court man is Line, the weak-side half-court man is Long. 4. Read Middle, then Line, then Back. On a swing back to 4, Line and Long trade jobs and everyone else keeps his job on the new side.",
+        points: ['Guards catch at the free-throw line extended or higher. Never in the corner', 'Passing order: Middle, Line, Back', 'Pass and become the Back', 'Middle catch: turn and attack', 'Reversal: Line and Long swap, everyone else keeps his job'],
+        ms: "Walk it 5v0 to both sides: the stack and the break first, then each read, then the reversal. Then run it live against our own 1-2-1-1 (PR-01) in SP-01. Line only has to catch and pass, so a big who can't dribble can play it.",
+        source: "Lake 8th grade staff (the coach's own press break)", drills: ['SP-01', 'PR-01', 'OB-18'], more: [which, jobs, zones, trapped] },
+      { id: 'OB-18', cat: 'OB', name: 'Rocket (Press Break vs 2-1-2, 2-2-1)', min: 8, level: 'Intermediate', from: '8',
+        players: '5 players vs a zone press with a hole in the middle of the front line (2-1-2, 2-2-1), baseline out of bounds',
+        setup: '4 takes it out to the left of the basket. Box: 1 on the left block, 3 on the right block, 5 at the left elbow, 2 at the right elbow.',
+        runs: "1. Launch on 4's slap: 1 and 3 rocket up the lane lines and bend out to the catch zones, 2 slides into the hole between their two front men, and 5 clears to half court. 2. 4 looks for 2 in the hole first, then the open side guard. 3. Fill the four jobs: 4 is Back, 2 slides in behind the trap as Middle, 5 breaks to the ball-side sideline as Line, the weak-side guard runs Long. 4. Same reads as Zip: Middle, then Line, then Back, and the same swap on a reversal.",
+        points: ['1 and 3: explode up the lane line, then bend out and show your hands', '2: sit in the hole and come to the ball', '4: look middle first', 'Pass and become the Back', 'Reversal: Line and Long swap, everyone else keeps his job'],
+        ms: 'Teach it after Zip: the jobs and reads are the same, only the start changes. Walk it 5v0, then run it live in SP-01 against a 2-2-1 from the second unit or the 7th graders.',
+        source: "Lake 8th grade staff (the coach's own press break)", drills: ['SP-01', 'OB-17'], more: [which, jobs, zones, trapped] },
+    );
+  }
+
   // ---------- the coach's own transition drill ----------
   DATA.drills.push(
     {"id": "TR-11", "cat": "TR", "name": "5-Man Criss-Cross Transition", "min": 8, "level": "Intermediate", "players": "Groups of 5 (5v0), full court, 1 ball", "setup": "5 has the ball at the block, 4 is at the high post, 1 is at the top for the outlet. 2 starts on the left wing and 3 on the right wing as they face the basket, so they cross on the first trip. The next five wait on the baseline.", "runs": "Five trips, five scores, no defense. The lanes never change: 2 always runs the left lane and 3 the right lane, so they cross at half court on every trip. The bigs trade jobs every trip: the one at the high post sprints to the block at the other end, and the one who rebounded or scored outlets to 1 and trails to the high post. 1 brings it up the middle. Trip 1: 1 passes left to 2 for the shot. Trip 2: 1 passes right to 3 for the shot. Trip 3: 1 passes left to 2, who feeds the post on the block for a layup. Trip 4: 1 throws it up the floor to the running post for a layup on the run. Trip 5: 1 keeps it, shot fakes at the top and drives for the layup. Next five step on.", "points": ["2 left lane, 3 right lane, every trip: cross at half court", "Bigs: high post sprints to the block, the other outlets and trails", "Outlet fast: the ball never hits the floor after a score", "Wings still sprint their lane when the ball is not coming to them"], "ms": "Walk one trip down and one back first so 2 and 3 learn the cross and the bigs learn who runs and who trails. Then run it at speed. Any miss or a ball on the floor and the group starts over.", "source": "Lake 8th grade staff (the coach's own drill)"},
@@ -374,7 +417,7 @@
         { n: '6', title: 'Screen angles (point spine where you want your guy to go)', text: "Screen the back-line zone defender inside-out to free a shooter. The screener's back faces where the shot will come from.", drills: ['TO-03'] },
       ] },
       { title: 'Press Breaks', items: [
-        { n: '1', title: 'Primary Option', text: 'First pass target and where the ball goes next. Inbound within 5 seconds. Our inbounds against a press are Bulldog (OB-13) and Four Across (OB-12).', drills: ['SP-01', 'OB-13', 'OB-12'] },
+        { n: '1', title: 'Primary Option', text: 'First pass target and where the ball goes next. Inbound within 5 seconds. Our inbounds against a press are Bulldog (OB-13) and Four Across (OB-12). Against a zone press: Zip (OB-17) when there is a man in the middle of their front line (1-2-1-1, 1-2-2), Rocket (OB-18) when there is a hole (2-1-2, 2-2-1).', drills: ['SP-01', 'OB-13', 'OB-12', 'OB-17', 'OB-18'] },
         { n: '2', title: 'Secondary Option', text: 'Middle flash or reversal when the first pass is denied.', drills: ['SP-01', 'PA-07'] },
         { n: '3', title: 'Screening angles (point spine where you want your guy to go)', text: "Screens for the inbound receiver; the screener's spine points to where the receiver should cut.", drills: ['SP-01', 'OB-12'] },
         { n: '4', title: 'Spacing', text: 'Stay 15-20 feet apart; never two players in the same area. A middle player and a sideline outlet at all times.', drills: ['SP-01', 'TR-04'] },
