@@ -758,4 +758,55 @@ Object.assign(DIAGRAMS, {
           ['c', '2', [-8, 29]], ['c', 'xa', [-8, 16]], ['c', 'xc', [1, 20]]], 7],
     ],
   },
+  // ---------- half-court fundamentals day ----------
+  'BH-23': {
+    p: { '1*': [-14, 34], x1: [-11, 37.5], x2: [-17, 31], 2: [-4, 34] },
+    n: [['Where a 1-2-2 traps', [-15, 45]]],
+    s: [
+      ['On "Go" the ball handler dribbles toward the sideline and both defenders jump him: the trap a 1-2-2 sets near half court.',
+        [['d', '1', [-21, 38]], ['c', 'x1', [-18.5, 40.5]], ['c', 'x2', [-21.5, 34.5]]]],
+      ['Pick it up only when you are trapped. Ball high or low, never at your chest. Pivot away from the trap.', []],
+      ['The outlet flashes to the middle and shows a target hand. Pass to him within 5 seconds: bounce or overhead, no lob.',
+        [['c', '2', [-8, 40]], '|', ['p', '1', '2']]],
+      ['Rotate: ball handler to outlet, outlet to trapper, trapper to ball handler. Deflection = defense point. Play to 5.', []],
+    ],
+  },
+  'BH-24': {
+    p: { '1*': [-15, 20], Sa: [-15, 32], '2*': [0, 20], Sb: [0, 32], '3*': [15, 20], Sc: [15, 32] },
+    n: [['S = signaler', [0, 42]]],
+    s: [
+      ['Dribble with your eyes on your partner. Fingers up: call the number out loud.', []],
+      ['Point left or right: crossover that way. Fist: retreat dribble two steps.',
+        [['d', '1', [-18, 19]], ['d', '2', [-3, 19]], ['d', '3', [12, 19]], '|', ['d', '1', [-18, 15.5]], ['d', '2', [-3, 15.5]], ['d', '3', [12, 15.5]]]],
+      ['Hands out like a target: one-hand push pass off the dribble, right to the hands. 30 seconds, then switch.',
+        [['p', '1', 'Sa'], ['p', '2', 'Sb'], ['p', '3', 'Sc']]],
+      ['Next rounds: weak hand only, then the signaler moves and the dribbler follows him. Look down and the 30 starts over.', []],
+    ],
+  },
+  'FN-22': {
+    p: { '1*': [-3, 7], '1a': [-7, 15], c: [5, 11], '2*': [-15, 36], x1: [-12, 39.5], x2: [-18, 33], 3: [-6, 36], '4*': [18, 3], x4: [18, 7] },
+    n: [['A', [-10, 20]], ['B', [-6, 44]], ['C', [23, 44]]],
+    s: [
+      ['A (coach): Mikan, 30 seconds each, then contact finishes. Gather on two feet, chin it, go up strong through the pad.',
+        [['c', '1', [-2.5, 6.5]], ['sh', '1']]],
+      ['B: Trap Escape. Dribble at the sideline, get trapped, pivot away and hit the outlet flashing to the middle.',
+        [['d', '2', [-21, 40]], ['c', 'x1', [-18.5, 42.5]], ['c', 'x2', [-21.5, 36.5]], '|', ['c', '3', [-9, 40]], '|', ['p', '2', '3']]],
+      ['C: Pressure Alley. 1v1 from the baseline to half court. Defender turns him 3 times; he must get there in 8 seconds.',
+        [['d', '4', [14, 14], [21, 24], [14, 34], [18, 44]], ['c', 'x4', [16, 17], [19, 27], [16, 37], [18, 41]]]],
+      ['Rotate every 8 minutes on the whistle: A to B, B to C, C to A.', []],
+    ],
+  },
+  'SH-22': {
+    p: { '1*': 'le', '1a': [-2, 6], c: [6, 14], '2*': [-15, 30], 3: [-5, 38], 5: [-16, 42], '4**': [18, 20], S: [18, 30] },
+    n: [['A', [-11, 14]], ['B', [-21, 44]], ['C', [23, 40]]],
+    s: [
+      ['A (coach): form shooting, 5 in a row at 5 close spots. Then 1-minute partner rounds from the elbows and wings.',
+        [['sh', '1'], '|', ['r', '1a'], '|', ['p', '1a', '1']]],
+      ['B: 3-Man Passing with a Defender. Pass and close out on the receiver. He pivots, fakes, and passes by you.',
+        [['p', '2', '3'], ['c', '2', [-8, 36]], '|', ['p', '3', '5']]],
+      ['C: Two-Ball Dribbling, eyes up. Partner flashes fingers; call the number. Short on balls? One ball: retreat, cross, attack.',
+        [['d', '4', [18, 25]], '|', ['d', '4', [18, 20]]]],
+      ['Rotate every 8 minutes on the whistle: A to B, B to C, C to A.', []],
+    ],
+  },
 });

@@ -200,6 +200,38 @@
     {"id": "TR-11", "cat": "TR", "name": "5-Man Criss-Cross Transition", "min": 8, "level": "Intermediate", "players": "Groups of 5 (5v0), full court, 1 ball", "setup": "5 has the ball at the block, 4 is at the high post, 1 is at the top for the outlet. 2 starts on the left wing and 3 on the right wing as they face the basket, so they cross on the first trip. The next five wait on the baseline.", "runs": "Five trips, five scores, no defense. The lanes never change: 2 always runs the left lane and 3 the right lane, so they cross at half court on every trip. The bigs trade jobs every trip: the one at the high post sprints to the block at the other end, and the one who rebounded or scored outlets to 1 and trails to the high post. 1 brings it up the middle. Trip 1: 1 passes left to 2 for the shot. Trip 2: 1 passes right to 3 for the shot. Trip 3: 1 passes left to 2, who feeds the post on the block for a layup. Trip 4: 1 throws it up the floor to the running post for a layup on the run. Trip 5: 1 keeps it, shot fakes at the top and drives for the layup. Next five step on.", "points": ["2 left lane, 3 right lane, every trip: cross at half court", "Bigs: high post sprints to the block, the other outlets and trails", "Outlet fast: the ball never hits the floor after a score", "Wings still sprint their lane when the ball is not coming to them"], "ms": "Walk one trip down and one back first so 2 and 3 learn the cross and the bigs learn who runs and who trails. Then run it at speed. Any miss or a ball on the floor and the group starts over.", "source": "Lake 8th grade staff (the coach's own drill)"},
   );
 
+  // ---------- half-court fundamentals day (Dec 2026): one basket, 13 players, everyone working at once ----------
+  DATA.drills.push(
+    { id: 'BH-23', cat: 'BH', name: 'Trap Escape (2v1 + Outlet)', min: 6, level: 'Foundation',
+      players: 'Groups of 4: a ball handler, two trappers and an outlet. Extras rotate in.',
+      setup: 'The ball handler starts near the sideline about 10 feet below half court, where a 1-2-2 sets its trap. The two trappers start a step away on each side. The outlet stands 15 feet away toward the middle of the floor.',
+      runs: 'On "Go" the ball handler dribbles toward the sideline and both defenders trap him. He picks the ball up only when he is trapped, keeps it high or low (never at his chest), pivots away from the trap, and passes to the outlet, who flashes toward the middle. He has 5 seconds. Trappers keep their hands up and try to deflect, but no reaching and no fouling. Rotate: ball handler to outlet, outlet to trapper, trapper to ball handler.',
+      points: ['Don\'t pick up the dribble until you are trapped', 'Ball high or low, never at your chest. Pivot away from the trap', 'Two defenders on you means a teammate is open', 'Outlet: flash to the middle and show a target hand', 'Bounce pass or overhead pass. No lobs, no jump passes'],
+      ms: 'First round the trappers keep their hands up and don\'t swipe. Then go live: a deflection or a 5-second count is a point for the defense, a clean outlet is a point for the offense. Play to 5.',
+      drills: ['OB-17', 'BH-21', 'PA-08'], source: 'Lake 8th grade staff' },
+    { id: 'BH-24', cat: 'BH', name: 'Eyes-Up Partner Signals', min: 6, level: 'Foundation',
+      players: 'Pairs, 1 ball per pair, spread out over the half court',
+      setup: 'The dribbler faces his partner from 10 to 12 feet away. The partner is the signaler.',
+      runs: 'The dribbler pounds the ball with his eyes on his partner and reacts to each signal out loud and with the ball. Fingers up: call the number. Point left or right: crossover that way. Fist: retreat dribble two steps. Hands out like a target: one-hand push pass off the dribble, right to the hands. 30 seconds, then switch. Next rounds: weak hand only, then the signaler moves and the dribbler follows him.',
+      points: ['Eyes on your partner, not the ball', 'Call the number before you make the move', 'Pass off the dribble: one hand, no pick-up first', 'The weak hand gets the same number of reps'],
+      ms: 'Catch a player looking down and that pair starts its 30 seconds over. Built for the players who dribble with their heads down and can\'t see the pass.',
+      drills: ['BH-02', 'BH-07'], source: 'Lake 8th grade staff' },
+    { id: 'FN-22', cat: 'FN', name: 'Station Rotation: Finish, Trap Escape, Pressure Alley', min: 25, level: 'Foundation', shuffle: false,
+      players: '13 players in 3 groups (5, 4, 4), half court, 1 basket, the coach at the basket',
+      setup: 'Station A at the basket. Station B near half court on the left side. Station C along the right sideline from the baseline to half court. 8 minutes a station, then rotate A to B to C.',
+      runs: 'A (coach): Mikan, 30 seconds each, count makes. Then contact finishes: catch on the block or after one hard dribble, gather on two feet, chin the ball, go up strong through the pad. B: Trap Escape (BH-23). C: Pressure Alley: pairs go 1v1 from the baseline to half court between the lane line and the sideline. The defender has to turn the ball handler 3 times; the ball handler has to reach half court in 8 seconds without picking the ball up. Switch every rep.',
+      points: ['Rotate on the whistle, no walking', 'A: two feet, ball high, finish through the contact', 'B: pivot away from the trap and pass to the middle', 'C: protect it with your off arm, change speed, eyes up'],
+      ms: 'One coach: stand at A and watch B and C from there. Name a player leader at B and C to run the rotation and keep score.',
+      drills: ['FN-01', 'FN-21', 'BH-23', 'BH-08'], source: 'Lake 8th grade staff' },
+    { id: 'SH-22', cat: 'SH', name: 'Station Rotation: Shoot, Pass Under Pressure, Two-Ball', min: 25, level: 'Foundation', shuffle: false,
+      players: '13 players in 3 groups (5, 4, 4), half court, 1 basket, the coach at the basket',
+      setup: 'Station A at the basket. Station B at the top of the key on the left side. Station C along the right sideline. 8 minutes a station, then rotate A to B to C.',
+      runs: 'A (coach): form shooting, 5 makes in a row at each of 5 spots close to the rim. Then 1-minute partner rounds from the elbows and wings: one shoots, one rebounds and passes, count the makes. B: 3-Man Passing with a Defender (PA-02): the passer closes out on the receiver, who catches, pivots, fakes and passes by him. No lob, no jump pass. C: Two-Ball Dribbling (BH-03) with eyes up while a partner flashes fingers. Short on balls? Use one ball: retreat dribble, crossover, attack.',
+      points: ['Shooting: same shot every time, feet set before the catch', 'Passing: fake a pass to make a pass', 'Two-ball: eyes up, both balls hit the floor together'],
+      ms: 'If you get a side basket, make C a second shooting station and skip the two-ball work.',
+      drills: ['SH-01', 'SH-03', 'PA-02', 'BH-03'], source: 'Lake 8th grade staff' },
+  );
+
   // ---------- the program, in the staff's words ----------
   DATA.program = {
     LADDER, LEVEL_NAMES, TYPES, VALUES, missing,
@@ -551,6 +583,10 @@
         focus: 'Game situations: run and defend our out-of-bounds plays, press and break the press, run sets on a short clock, play end-of-game situations, then scrimmage for bonus points.',
         message: 'Be the hammer, not the nail.',
         items: ['WU-01', 'WU-02', 'BH-08', 'FN-21', 'SH-02', 'BR-01', 'OB-14', 'OB-05', 'LB-07', 'BR-01', 'PR-01', 'OB-13', 'BR-01', 'PL-19', 'SP-22', 'BR-01', 'SP-03', 'CG-04', 'SH-10', 'BR-02'] },
+      { id: 'plan16', name: 'Fundamentals (Half Court)', title: 'Fundamentals Day: Handle Pressure, Finish, Shoot (Half Court)',
+        focus: 'One basket, half the floor, 13 players working at once: eyes-up handles, 12-second pressure in pairs, two station rotations (finish, trap escape, pressure alley; then shoot, pass under pressure, two-ball), Gut Check, then full court with the 7th grade: Zip against their 1-2-2, crash 3 with two back, and free throws tired.',
+        message: 'Value every possession.',
+        items: ['WU-01', 'WU-03', 'BH-24', 'BH-21', 'BR-01', 'FN-22', 'BR-01', 'SH-22', 'BR-01', 'CD-21', 'BR-01', 'OB-17', 'LB-06', 'LM-04', 'BR-02'] },
     );
 
   // ---------- Shuffle (js/app.js) trades a drill only for one that does the same job ----------
