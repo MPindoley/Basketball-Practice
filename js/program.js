@@ -484,6 +484,7 @@
     lake('Close out our way (sprint 2/3, weight back, high hand, to his 2, 2½ or 3), then hit and go: contact first, then go get the ball.', 'RB-22');
     lake("Our trap rules: feet together, NO splits, mirror the ball with your hands, NO fouls (don't bail them out).", 'TD-08');
     lake("Our trap rules: feet together, NO splits, mirror the ball with your hands, NO fouls. On the pass, sprint out of the trap.", 'TD-09');
+    lake('On a half court, sprint to the half-court line and back instead of the far foul line.', 'CD-21');
     lake("Press in 13, our 8th grade press; we trap only in the 20 and 30 series or on THUMBS DOWN. Trap rules: feet together, NO splits, mirror the ball with your hands, NO fouls.", 'TD-10');
     lake('Run it as our BLITZ call: x5 jumps out, x1 comes over the top, and they trap the ball instead of pushing it back (feet together, NO splits, mirror the ball with your hands). Only when it\'s called or the scouting report says so; our default on every ball screen is switch.', 'TD-24');
     lake('Switch all screens: talk early, jump below the screen and blow it up, and stay with your man until you receive the switch. Nobody guards the coaches, so on their screens, jump below and get through yourself.', 'TD-22');
